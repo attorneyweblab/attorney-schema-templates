@@ -6,7 +6,7 @@ Reusable Schema.org JSON-LD templates, implementation guidance, and validation e
 
 Attorney Schema Templates is an educational and practical resource for understanding and implementing structured data on attorney websites.
 
-The repository currently includes a reusable `LegalService` starter template, solo-attorney and multi-practice examples, implementation documentation, and automated JSON checks. The examples help developers understand how structured data can describe a legal services business, associated attorneys, and practice-area services.
+The repository includes a reusable `LegalService` starter template, standalone `Person`, `Service`, and `WebSite` templates, solo-attorney and multi-practice examples, an integrated attorney-website graph, implementation documentation, and automated JSON checks.
 
 The templates are starting points. Every implementation must be customized to reflect the actual attorney, services, business details, and content published on the website.
 
@@ -23,10 +23,15 @@ The templates are starting points. Every implementation must be customized to re
 | Resource | Purpose |
 |---|---|
 | `schemas/legal-service.json` | Reusable starter JSON-LD for a legal services business. |
-| `docs/legal-service-implementation.md` | Guidance for customizing, implementing, and validating the LegalService template. |
+| `schemas/attorney-person.json` | Reusable Person template for an individual attorney profile. |
+| `schemas/service.json` | Reusable Service template for a legal practice-area service. |
+| `schemas/website.json` | Reusable WebSite template for the website as a whole. |
+| `docs/legal-service-implementation.md` | Guidance for customizing, implementing, and validating LegalService markup. |
+| `docs/person-service-website-implementation.md` | Guidance for Person, Service, and WebSite markup and entity relationships. |
 | `examples/solo-attorney/` | Fictional example connecting a LegalService entity with one attorney Person entity. |
 | `examples/multi-practice-attorney/` | Fictional example connecting a LegalService entity with multiple attorneys and practice-area Service entities. |
-| `tests/test_json_files.py` | Automated checks for JSON parsing, Schema.org context, and top-level type or graph structure. |
+| `examples/attorney-website/` | Integrated graph connecting LegalService, Person, Service, and WebSite entities. |
+| `tests/test_json_files.py` | Automated checks for JSON parsing, Schema.org context, graph structure, and deprecated Attorney type usage. |
 | `.github/workflows/validate.yml` | GitHub Actions workflow that runs the automated JSON checks. |
 
 ## Repository structure
@@ -37,8 +42,12 @@ attorney-schema-templates/
 │   └── workflows/
 │       └── validate.yml
 ├── docs/
-│   └── legal-service-implementation.md
+│   ├── legal-service-implementation.md
+│   └── person-service-website-implementation.md
 ├── examples/
+│   ├── attorney-website/
+│   │   ├── README.md
+│   │   └── graph.json
 │   ├── multi-practice-attorney/
 │   │   ├── README.md
 │   │   └── legal-service.json
@@ -46,12 +55,24 @@ attorney-schema-templates/
 │       ├── README.md
 │       └── legal-service.json
 ├── schemas/
-│   └── legal-service.json
+│   ├── attorney-person.json
+│   ├── legal-service.json
+│   ├── service.json
+│   └── website.json
 ├── tests/
 │   └── test_json_files.py
 ├── LICENSE
 └── README.md
 ```
+
+## Choosing the right Schema.org type
+
+- **LegalService** describes the legal-services business.
+- **Person** describes an individual attorney.
+- **Service** describes a specific service offered by the business.
+- **WebSite** describes the website as a whole.
+
+Do not use Schema.org's `Attorney` type in new markup: Schema.org marks it as deprecated and identifies LegalService as the more inclusive business type. Individual attorneys should be represented as Person entities. See the [Person, Service, and WebSite implementation guide](docs/person-service-website-implementation.md).
 
 ## Implementation format
 
@@ -80,7 +101,7 @@ The project distinguishes between three validation stages:
 
 Passing one stage does not guarantee passing the others. Valid structured data does not guarantee enhanced search appearance, rankings, traffic, or leads.
 
-The automated tests currently check JSON parsing, the top-level Schema.org context, and the presence of a top-level type or graph. They do not replace a full Schema.org vocabulary review, fact-checking, or Google eligibility testing. See the [implementation guide](docs/legal-service-implementation.md) for validation resources and workflow.
+The automated tests check JSON parsing, the top-level Schema.org context, the presence of a top-level type or graph, and that the deprecated `Attorney` type is not used. They do not replace a full Schema.org vocabulary review, fact-checking, or Google eligibility testing. See the implementation guides for validation resources and workflow.
 
 ## Important implementation considerations
 
@@ -89,6 +110,8 @@ The automated tests currently check JSON parsing, the top-level Schema.org conte
 - Avoid invented attorney credentials, addresses, reviews, and ratings.
 - Do not add properties simply to target search features.
 - Review current Schema.org and search engine documentation.
+- Reuse stable `@id` values when referring to the same entity.
+- Check for duplicate markup generated by themes and SEO plugins.
 - Customize each template rather than copying it without review.
 - Do not publish fictional example data unchanged.
 
@@ -102,11 +125,11 @@ The automated tests currently check JSON parsing, the top-level Schema.org conte
 
 ## Project status and roadmap
 
-**Current status: Initial LegalService template and examples available.**
+**Current status: Core LegalService, Person, Service, and WebSite templates and examples available.**
 
-The repository currently provides the LegalService starter template, two implementation examples, an implementation guide, and basic automated JSON validation.
+The repository now includes four reusable schema templates, three example sets, implementation documentation, and basic automated JSON validation.
 
-Potential future additions include standalone Attorney Person, practice-area Service, BreadcrumbList, and FAQPage examples, together with more comprehensive validation. These are planned improvements, not currently included templates. Any future FAQPage example will be documented in line with current search engine guidance and eligibility limitations.
+Potential future additions include BreadcrumbList examples, page-specific guidance, and more comprehensive validation. Any future FAQPage example will be documented in line with current search engine guidance and eligibility limitations.
 
 ## License
 
