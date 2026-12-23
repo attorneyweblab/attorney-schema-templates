@@ -1,0 +1,32 @@
+{
+  "@context": "https://schema.org",
+  "@type": "LegalService",
+  "@id": "https://www.example.com/#legalservice",
+  "name": "Example Legal Services",
+  "url": "https://www.example.com/",
+  "image": "https://www.example.com/path-to-business-image.jpg",
+  "telephone": "+1-000-000-0000",
+  "email": "contact@example.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 Example Street",
+    "addressLocality": "Example City",
+    "addressRegion": "CA",
+    "postalCode": "00000",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Example City"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Example County"
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/example/",
+    "https://www.facebook.com/example/"
+  ]
+}
