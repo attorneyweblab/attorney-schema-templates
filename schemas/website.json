@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": "https://www.example.com/#website",
+  "url": "https://www.example.com/",
+  "name": "Example Legal Services",
+  "description": "A concise description of the website that reflects its actual purpose.",
+  "publisher": {
+    "@id": "https://www.example.com/#legalservice"
+  },
+  "inLanguage": "en-US"
+}
