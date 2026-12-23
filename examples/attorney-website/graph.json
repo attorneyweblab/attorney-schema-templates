@@ -1,0 +1,56 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://www.example.com/#legalservice",
+      "name": "Example Legal Services",
+      "url": "https://www.example.com/",
+      "telephone": "+1-000-000-0000",
+      "employee": [
+        {
+          "@id": "https://www.example.com/attorneys/jordan-example/#person"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.example.com/attorneys/jordan-example/#person",
+      "name": "Jordan Example",
+      "url": "https://www.example.com/attorneys/jordan-example/",
+      "jobTitle": "Attorney",
+      "worksFor": {
+        "@id": "https://www.example.com/#legalservice"
+      },
+      "knowsAbout": [
+        "Family law"
+      ],
+      "mainEntityOfPage": "https://www.example.com/attorneys/jordan-example/"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.example.com/family-law/#service",
+      "name": "Family Law Services",
+      "serviceType": "Family law",
+      "url": "https://www.example.com/family-law/",
+      "provider": {
+        "@id": "https://www.example.com/#legalservice"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Example City"
+      },
+      "mainEntityOfPage": "https://www.example.com/family-law/"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.example.com/#website",
+      "url": "https://www.example.com/",
+      "name": "Example Legal Services",
+      "publisher": {
+        "@id": "https://www.example.com/#legalservice"
+      },
+      "inLanguage": "en-US"
+    }
+  ]
+}
