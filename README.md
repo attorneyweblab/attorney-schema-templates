@@ -1,16 +1,16 @@
 # Attorney Schema Templates
 
-Reusable Schema.org structured data templates and validation examples for attorney websites.
+Reusable Schema.org JSON-LD templates, implementation guidance, and validation examples for attorney websites.
 
 ## Overview
 
 Attorney Schema Templates is an educational and practical resource for understanding and implementing structured data on attorney websites.
 
-The project provides reusable JSON-LD examples designed to help website developers, SEO practitioners, and technical website maintainers understand how structured data can describe legal services, attorneys, practice areas, and website navigation.
+The repository currently includes a reusable `LegalService` starter template, solo-attorney and multi-practice examples, implementation documentation, and automated JSON checks. The examples help developers understand how structured data can describe a legal services business, associated attorneys, and practice-area services.
 
-The templates are intended as starting points. Every implementation should be customized to reflect the actual attorney, services, business details, and content published on the website.
+The templates are starting points. Every implementation must be customized to reflect the actual attorney, services, business details, and content published on the website.
 
-## Project Objectives
+## Project objectives
 
 - Provide understandable JSON-LD examples for attorney websites.
 - Demonstrate commonly used Schema.org types and properties.
@@ -18,42 +18,44 @@ The templates are intended as starting points. Every implementation should be cu
 - Support structured data testing and technical SEO education.
 - Document implementation considerations and common mistakes.
 
-## Planned Templates
+## Available resources
 
-| Template | Purpose |
+| Resource | Purpose |
 |---|---|
-| LegalService | Describes a legal services business. |
-| Attorney Person | Represents an individual attorney. |
-| Practice Area Service | Describes a specific legal service or practice area. |
-| BreadcrumbList | Represents website navigation hierarchy. |
-| FAQPage | Demonstrates FAQ structured data where applicable. |
+| `schemas/legal-service.json` | Reusable starter JSON-LD for a legal services business. |
+| `docs/legal-service-implementation.md` | Guidance for customizing, implementing, and validating the LegalService template. |
+| `examples/solo-attorney/` | Fictional example connecting a LegalService entity with one attorney Person entity. |
+| `examples/multi-practice-attorney/` | Fictional example connecting a LegalService entity with multiple attorneys and practice-area Service entities. |
+| `tests/test_json_files.py` | Automated checks for JSON parsing, Schema.org context, and top-level type or graph structure. |
+| `.github/workflows/validate.yml` | GitHub Actions workflow that runs the automated JSON checks. |
 
-## Planned Repository Structure
+## Repository structure
 
 ```text
 attorney-schema-templates/
-├── README.md
-├── LICENSE
-├── schemas/
-│   ├── legal-service.json
-│   ├── attorney-person.json
-│   ├── practice-area-service.json
-│   ├── breadcrumb-list.json
-│   └── faq-page.json
+├── .github/
+│   └── workflows/
+│       └── validate.yml
+├── docs/
+│   └── legal-service-implementation.md
 ├── examples/
-│   ├── solo-attorney/
-│   └── multi-practice-attorney/
+│   ├── multi-practice-attorney/
+│   │   ├── README.md
+│   │   └── legal-service.json
+│   └── solo-attorney/
+│       ├── README.md
+│       └── legal-service.json
+├── schemas/
+│   └── legal-service.json
 ├── tests/
-└── .github/
-    └── workflows/
-        └── validate.yml
+│   └── test_json_files.py
+├── LICENSE
+└── README.md
 ```
 
-## Implementation
+## Implementation format
 
-The templates will use JSON-LD, a format for expressing structured data using JSON.
-
-Example structure:
+The templates use JSON-LD, a format for expressing structured data using JSON. A JSON-LD object is typically added to a page inside an HTML script element:
 
 ```html
 <script type="application/ld+json">
@@ -66,53 +68,55 @@ Example structure:
 </script>
 ```
 
-This is a minimal illustrative example, not a complete production-ready implementation. Replace example information with accurate details before using structured data on a live website.
+This is a minimal illustration, not a complete production-ready implementation. Replace example information with accurate details before using structured data on a live website.
 
-## Validation and Quality Standards
+## Validation and quality standards
 
-The project will distinguish between three important validation stages:
+The project distinguishes between three validation stages:
 
-1. **JSON validation:** Checks whether the document follows valid JSON syntax.
+1. **JSON validation:** Checks whether a document follows valid JSON syntax.
 2. **Schema.org validation:** Checks whether the vocabulary and properties are appropriate for the intended structured data.
-3. **Google eligibility testing:** Checks whether markup meets the requirements for any relevant Google search feature.
+3. **Google eligibility testing:** Checks whether markup meets the requirements for a relevant Google search feature.
 
-Passing one stage does not guarantee passing the others. Valid structured data also does not guarantee enhanced search appearance or improved rankings.
+Passing one stage does not guarantee passing the others. Valid structured data does not guarantee enhanced search appearance, rankings, traffic, or leads.
 
-## Important Implementation Considerations
+The automated tests currently check JSON parsing, the top-level Schema.org context, and the presence of a top-level type or graph. They do not replace a full Schema.org vocabulary review, fact-checking, or Google eligibility testing. See the [implementation guide](docs/legal-service-implementation.md) for validation resources and workflow.
+
+## Important implementation considerations
 
 - Use only accurate and verifiable business information.
 - Ensure structured data reflects visible website content.
 - Avoid invented attorney credentials, addresses, reviews, and ratings.
 - Do not add properties simply to target search features.
-- Review Google's current structured data guidelines before implementation.
+- Review current Schema.org and search engine documentation.
 - Customize each template rather than copying it without review.
+- Do not publish fictional example data unchanged.
 
-## Intended Audience
+## Intended audience
 
 - Attorney website developers
 - Technical SEO practitioners
-- Web designers
-- WordPress developers
+- Web designers and WordPress developers
 - Legal website maintainers
 - Students learning Schema.org and JSON-LD
 
-## Project Status
+## Project status and roadmap
 
-**Status: Initial documentation stage**
+**Current status: Initial LegalService template and examples available.**
 
-The repository structure, reusable templates, examples, and automated validation workflow are planned. Individual templates will be added and tested as development progresses.
+The repository currently provides the LegalService starter template, two implementation examples, an implementation guide, and basic automated JSON validation.
 
-## Licensing
+Potential future additions include standalone Attorney Person, practice-area Service, BreadcrumbList, and FAQPage examples, together with more comprehensive validation. These are planned improvements, not currently included templates. Any future FAQPage example will be documented in line with current search engine guidance and eligibility limitations.
 
-The project is intended for educational and noncommercial use.
+## License
 
-A noncommercial license will be added before reusable templates are released. Commercial use, redistribution for commercial purposes, or incorporation into paid services will require separate permission under the applicable license terms.
+This project is licensed under the [MIT License](LICENSE).
+
+The MIT License permits use, copying, modification, distribution, sublicensing, and sale of copies, subject to its terms and inclusion of the required copyright and permission notice. This includes commercial use.
 
 ## Contributions
 
-Suggestions, corrections, documentation improvements, and technical feedback are welcome.
-
-Please ensure contributions are accurate, properly documented, and consistent with the project's educational and noncommercial purpose.
+Suggestions, corrections, documentation improvements, and technical feedback are welcome. Contributions should be accurate, properly documented, and consistent with the project's purpose. By submitting a contribution, you agree that it may be distributed under the repository's MIT License.
 
 ## Disclaimer
 
