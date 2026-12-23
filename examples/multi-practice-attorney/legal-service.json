@@ -1,0 +1,104 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://www.sample-multiservice-attorney.com/#legalservice",
+      "name": "Northstar Legal Office",
+      "url": "https://www.sample-multiservice-attorney.com/",
+      "telephone": "+1-312-555-0186",
+      "email": "office@sample-multiservice-attorney.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "450 Example Street, Suite 700",
+        "addressLocality": "Chicago",
+        "addressRegion": "IL",
+        "postalCode": "60601",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Chicago"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "Cook County"
+        }
+      ],
+      "employee": [
+        {
+          "@id": "https://www.sample-multiservice-attorney.com/attorneys/alex-morgan/#person"
+        },
+        {
+          "@id": "https://www.sample-multiservice-attorney.com/attorneys/taylor-lee/#person"
+        }
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sample-multiservice-attorney.com/attorneys/alex-morgan/#person",
+      "name": "Alex Morgan",
+      "jobTitle": "Attorney",
+      "url": "https://www.sample-multiservice-attorney.com/attorneys/alex-morgan/",
+      "worksFor": {
+        "@id": "https://www.sample-multiservice-attorney.com/#legalservice"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.sample-multiservice-attorney.com/attorneys/taylor-lee/#person",
+      "name": "Taylor Lee",
+      "jobTitle": "Attorney",
+      "url": "https://www.sample-multiservice-attorney.com/attorneys/taylor-lee/",
+      "worksFor": {
+        "@id": "https://www.sample-multiservice-attorney.com/#legalservice"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sample-multiservice-attorney.com/practice-areas/family-law/#service",
+      "name": "Family Law",
+      "serviceType": "Family law legal services",
+      "url": "https://www.sample-multiservice-attorney.com/practice-areas/family-law/",
+      "description": "Sample description of family law services provided by the practice.",
+      "provider": {
+        "@id": "https://www.sample-multiservice-attorney.com/#legalservice"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Chicago"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sample-multiservice-attorney.com/practice-areas/estate-planning/#service",
+      "name": "Estate Planning",
+      "serviceType": "Estate planning legal services",
+      "url": "https://www.sample-multiservice-attorney.com/practice-areas/estate-planning/",
+      "description": "Sample description of estate planning services provided by the practice.",
+      "provider": {
+        "@id": "https://www.sample-multiservice-attorney.com/#legalservice"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Chicago"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.sample-multiservice-attorney.com/practice-areas/business-law/#service",
+      "name": "Business Law",
+      "serviceType": "Business law legal services",
+      "url": "https://www.sample-multiservice-attorney.com/practice-areas/business-law/",
+      "description": "Sample description of business law services provided by the practice.",
+      "provider": {
+        "@id": "https://www.sample-multiservice-attorney.com/#legalservice"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Chicago"
+      }
+    }
+  ]
+}
