@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://www.example.com/attorneys/jordan-example/#person",
+  "name": "Jordan Example",
+  "url": "https://www.example.com/attorneys/jordan-example/",
+  "image": "https://www.example.com/images/jordan-example.jpg",
+  "jobTitle": "Attorney",
+  "description": "Attorney profile description that matches the visible profile page.",
+  "worksFor": {
+    "@id": "https://www.example.com/#legalservice"
+  },
+  "knowsAbout": [
+    "Family law",
+    "Estate planning"
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/in/example-profile/"
+  ]
+}
